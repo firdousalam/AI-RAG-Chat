@@ -1,0 +1,15 @@
+# Reads selectable text from uploaded PDF files.
+# Runs the browser-based chat app.
+streamlit>=1.44,<2
+# Reads selectable text from uploaded PDF files.
+PyMuPDF>=1.25,<2
+# Splits long PDF text into overlapping, searchable pieces.
+langchain-text-splitters>=0.3.8,<2
+# Connects the app to Gemini chat and embedding models.
+langchain-google-genai>=4.5.4,<5
+# Stores and searches the PDF text embeddings in memory.
+langchain-chroma>=0.2.2,<2
+# Loads values saved in the local .env settings file.
+python-dotenv>=1.0,<2
+# Runs the project's automated checks.
+pytest>=8,<9
