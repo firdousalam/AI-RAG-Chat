@@ -1,0 +1,26 @@
+{
+    "name": "company-pdf-assistant-node",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Node.js Gemini RAG app for answering questions about company PDFs",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js",
+        "test": "node --test"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "dependencies": {
+        "@google/genai": "^3.12.0",
+        "@langchain/classic": "^1.0.68",
+        "@langchain/core": "^1.0.0",
+        "@langchain/google": "^0.2.23",
+        "@langchain/textsplitters": "^1.0.2",
+        "dotenv": "^17.2.3",
+        "express": "^5.2.1",
+        "multer": "^2.0.2",
+        "pdfjs-dist": "^6.5.438"
+    }
+}

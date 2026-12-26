@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f6f2" />
+    <title>Company PDF Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" type="module"></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Company PDF Assistant home">
+                <span class="brand-mark" aria-hidden="true">C</span>
+                <span>Company documents</span>
+            </a>
+            <div id="connection-status" class="connection-status" role="status">
+                <span class="status-dot"></span>
+                Checking Gemini
+            </div>
+        </header>
+
+        <div class="workspace">
+            <aside class="documents-panel" aria-labelledby="documents-title">
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-kicker">KNOWLEDGE BASE</p>
+                        <h1 id="documents-title">Documents</h1>
+                    </div>
+                    <span class="file-count" id="file-count">0</span>
+                </div>
+
+                <label class="drop-zone" for="pdf-files">
+                    <span class="upload-symbol" aria-hidden="true">+</span>
+                    <span class="drop-title">Add company PDFs</span>
+                    <span class="drop-caption">Up to 5 files, 20 MB each</span>
+                    <input id="pdf-files" type="file" accept="application/pdf,.pdf" multiple />
+                </label>
+
+                <ul id="file-list" class="file-list" aria-live="polite"></ul>
+
+                <div class="settings-divider"></div>
+                <div class="settings-heading">
+                    <h2>Chunk settings</h2>
+                    <span class="settings-note">characters</span>
+                </div>
+                <label class="number-field">
+                    <span>Chunk size</span>
+                    <input id="chunk-size" type="number" min="100" max="3000" step="100" value="1000" />
+                </label>
+                <label class="number-field">
+                    <span>Overlap</span>
+                    <input id="chunk-overlap" type="number" min="0" max="999" step="25" value="150" />
+                </label>
+
+                <button id="index-button" class="index-button" type="button" disabled>
+                    Index documents
+                    <span aria-hidden="true">→</span>
+                </button>
+                <p id="index-summary" class="index-summary" role="status">No documents indexed this session.</p>
+            </aside>
+
+            <main class="chat-panel">
+                <div class="chat-heading">
+                    <div>
+                        <p class="section-kicker">GEMINI RAG</p>
+                        <h2>Ask your company documents</h2>
+                    </div>
+                    <span class="model-label">Gemini</span>
+                </div>
+
+                <section id="messages" class="messages" aria-live="polite" aria-label="Conversation">
+                    <div id="empty-state" class="empty-state">
+                        <span class="empty-mark" aria-hidden="true">?</span>
+                        <h3>What would you like to know?</h3>
+                        <p>Answers can include page references from your indexed PDFs.</p>
+                    </div>
+                </section>
+
+                <form id="question-form" class="question-form">
+                    <label class="visually-hidden" for="question-input">Your question</label>
+                    <textarea id="question-input" rows="1" placeholder="Ask about company details..."
+                        required></textarea>
+                    <button id="send-button" class="send-button" type="submit" aria-label="Send question" disabled>
+                        <span aria-hidden="true">↑</span>
+                    </button>
+                </form>
+                <p class="privacy-note">PDF text is sent to Gemini to create embeddings and answers.</p>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>
